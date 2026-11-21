@@ -163,34 +163,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { success: false, error: 'Please enter your phone number or email address' };
     }
 
+    try {
+      const res = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier, password }),
+      });
+      const data = await res.json();
+      if (data.success && data.user) {
+        saveUser(data.user);
+        persistProfileOverride(data.user);
+        return { success: true };
+      }
+      if (!res.ok && data.error) {
+        return { success: false, error: data.error };
+      }
+    } catch {
+      // Fall back to local seed lookup if offline
+    }
+
     const cleanInput = identifier.trim().toLowerCase();
-    
-    // Check if matching an existing seed user by email or phone digits
     const user = INITIAL_USERS.find(u => {
       const matchEmail = u.email && u.email.toLowerCase() === cleanInput;
       const matchPhone = u.phone && cleanInput.includes(u.phone.replace(/\D/g, '').slice(-9));
       return matchEmail || matchPhone;
     });
-
     if (user) {
       saveUser(user);
       return { success: true };
     }
-
-    // Auto-create or login seamlessly without OTP
-    const isEmail = cleanInput.includes('@');
-    const newUser: User = {
-      id: `usr_${Date.now()}`,
-      phone: isEmail ? '+256700000000' : identifier,
-      email: isEmail ? identifier : undefined,
-      name: isEmail ? identifier.split('@')[0] : 'Campus Student',
-      role: 'student',
-      status: 'active',
-      isVerified: true,
-      createdAt: new Date().toISOString()
-    };
-    saveUser(newUser);
-    return { success: true };
+    return { success: false, error: 'Unable to sign in right now. Please try again.' };
   };
 
   const loginWithGoogle = async (): Promise<{ success: boolean; error?: string }> => {
@@ -222,6 +224,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     businessName?: string;
     idNumber?: string;
   }): Promise<{ success: boolean; error?: string }> => {
+    try {
+      const res = await fetch('/api/v1/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (result.success && result.user) {
+        saveUser(result.user);
+        persistProfileOverride(result.user);
+        return { success: true };
+      }
+      if (!res.ok && result.error) {
+        return { success: false, error: result.error };
+      }
+    } catch {
+      // Fallback below
+    }
+
     const emailVal = data.email || (data.phoneOrEmail && data.phoneOrEmail.includes('@') ? data.phoneOrEmail : undefined);
     const phoneVal = data.phone || (data.phoneOrEmail && !data.phoneOrEmail.includes('@') ? data.phoneOrEmail : '+256700000000');
     const newUser: User = {
@@ -245,6 +266,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     saveUser(null);
+    fetch('/api/v1/auth/me', { method: 'DELETE' }).catch(() => {});
   };
 
   return (

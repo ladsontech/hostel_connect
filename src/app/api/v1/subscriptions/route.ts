@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/data-store';
+import {
+  ensurePostgresHydrated,
+  syncSubscriptionToPostgres,
+} from '@/lib/pg-sync';
 import { PaymentTransaction, UserSubscription } from '@/types';
 
 // GET /api/v1/subscriptions?userId=xxx
 export async function GET(request: Request) {
+  await ensurePostgresHydrated();
   const { searchParams } = new URL(request.url);
   const userId = searchParams.get('userId');
   const db = getDatabase();
@@ -30,6 +35,7 @@ export async function GET(request: Request) {
 // POST /api/v1/subscriptions (MoMo / Airtel Money payment transaction)
 export async function POST(request: Request) {
   try {
+    await ensurePostgresHydrated();
     const body = await request.json();
     const { userId, planId, provider, phone, hostelId } = body;
 
@@ -82,6 +88,8 @@ export async function POST(request: Request) {
         o.status = 'active';
       }
     });
+
+    await syncSubscriptionToPostgres(activeSub, payment);
 
     return NextResponse.json({
       success: true,

@@ -1,11 +1,18 @@
 import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/data-store';
 import { normalizeHostelName } from '@/lib/duplicate-detector';
+import { prisma } from '@/lib/prisma';
+import {
+  ensurePostgresHydrated,
+  syncHostelToPostgres,
+  syncOfferToPostgres,
+} from '@/lib/pg-sync';
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  await ensurePostgresHydrated();
   const { id } = await params;
   const db = getDatabase();
 
@@ -16,6 +23,7 @@ export async function GET(
 
   // Increment view count
   hostel.viewCount = (hostel.viewCount || 0) + 1;
+  prisma.hostel.update({ where: { id }, data: { viewCount: hostel.viewCount } }).catch(() => {});
 
   // Find active offers (ordered by: verified Custodian first, authorised Brokers, other Brokers - FR-3.1)
   const offers = db.offers
@@ -55,6 +63,7 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  await ensurePostgresHydrated();
   const { id } = await params;
   const body = await request.json();
   const {
@@ -229,6 +238,11 @@ export async function PUT(
       };
       db.offers.push(updatedOffer);
     }
+  }
+
+  await syncHostelToPostgres(hostel);
+  if (updatedOffer) {
+    await syncOfferToPostgres(updatedOffer);
   }
 
   return NextResponse.json({

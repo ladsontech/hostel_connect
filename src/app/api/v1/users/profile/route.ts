@@ -1,7 +1,13 @@
 import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/data-store';
+import {
+  ensurePostgresHydrated,
+  syncOfferToPostgres,
+  syncUserToPostgres,
+} from '@/lib/pg-sync';
 
 export async function GET(request: Request) {
+  await ensurePostgresHydrated();
   const { searchParams } = new URL(request.url);
   const userId = searchParams.get('userId') || '';
 
@@ -19,6 +25,7 @@ export async function GET(request: Request) {
 
 async function handleProfileUpdate(request: Request) {
   try {
+    await ensurePostgresHydrated();
     const body = await request.json();
     const {
       userId,
@@ -77,6 +84,7 @@ async function handleProfileUpdate(request: Request) {
 
     // Sync updated profile picture & details to every booking offer attached to this user
     let syncedOffersCount = 0;
+    const updatedOffers = [];
     for (const offer of db.offers) {
       if (offer.userId === user.id) {
         if (avatarUrl !== undefined) {
@@ -89,8 +97,14 @@ async function handleProfileUpdate(request: Request) {
           offer.contactPhone = user.phone;
           offer.whatsapp = user.phone;
         }
+        updatedOffers.push(offer);
         syncedOffersCount++;
       }
+    }
+
+    await syncUserToPostgres(user);
+    for (const off of updatedOffers) {
+      await syncOfferToPostgres(off);
     }
 
     return NextResponse.json({

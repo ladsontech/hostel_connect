@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/data-store';
 import { checkForDuplicates } from '@/lib/duplicate-detector';
+import { ensurePostgresHydrated } from '@/lib/pg-sync';
 
 // POST /api/v1/hostels/check-duplicate
 export async function POST(request: Request) {
   try {
+    await ensurePostgresHydrated();
     const body = await request.json();
     const { name, lat, lng, custodianPhone } = body;
 

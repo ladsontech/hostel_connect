@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/data-store';
+import {
+  deleteHostelFromPostgres,
+  ensurePostgresHydrated,
+  syncAuditLogToPostgres,
+  syncHostelToPostgres,
+} from '@/lib/pg-sync';
+import { prisma } from '@/lib/prisma';
 import { AuditLog } from '@/types';
 
 // POST /api/v1/admin/duplicates/merge
 // FR-10.4: Merge two hostels: keeps primaryHostelId, re-points offers, reviews, leads, and photos from duplicateHostelId, then deletes duplicate
 export async function POST(request: Request) {
   try {
+    await ensurePostgresHydrated();
     const body = await request.json();
     const { primaryHostelId, duplicateHostelId, adminId, reason } = body;
 
@@ -91,8 +99,24 @@ export async function POST(request: Request) {
     };
     db.auditLogs.push(audit);
 
-    // 7. Remove duplicate hostel
+    // 7. Remove duplicate hostel & persist merge in PostgreSQL
     db.hostels = db.hostels.filter(h => h.id !== duplicateHostelId);
+
+    await prisma.offer.updateMany({
+      where: { hostelId: duplicateHostelId },
+      data: { hostelId: primaryHostelId },
+    });
+    await prisma.review.updateMany({
+      where: { hostelId: duplicateHostelId },
+      data: { hostelId: primaryHostelId },
+    });
+    await prisma.lead.updateMany({
+      where: { hostelId: duplicateHostelId },
+      data: { hostelId: primaryHostelId },
+    });
+    await syncHostelToPostgres(primary);
+    await syncAuditLogToPostgres(audit);
+    await deleteHostelFromPostgres(duplicateHostelId);
 
     return NextResponse.json({
       success: true,

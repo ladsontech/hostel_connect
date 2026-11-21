@@ -2,11 +2,18 @@ import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/data-store';
 import { checkForDuplicates, normalizeHostelName } from '@/lib/duplicate-detector';
 import { isDoubleRoomType, matchesIndividualRoomType, matchesRoomTypeFilter } from '@/lib/utils';
+import {
+  ensurePostgresHydrated,
+  syncAuditLogToPostgres,
+  syncHostelToPostgres,
+  syncOfferToPostgres,
+} from '@/lib/pg-sync';
 import { Hostel } from '@/types';
 
 // GET /api/v1/hostels
 // Filter parameters: q (search), campus, area, minPrice, maxPrice, roomType, gender, amenity, sort
 export async function GET(request: Request) {
+  await ensurePostgresHydrated();
   const { searchParams } = new URL(request.url);
   const q = searchParams.get('q')?.toLowerCase() || '';
   const campus = searchParams.get('campus') || '';
@@ -113,6 +120,7 @@ export async function GET(request: Request) {
 // Add new hostel with Section 5 Duplicate Prevention
 export async function POST(request: Request) {
   try {
+    await ensurePostgresHydrated();
     const body = await request.json();
     const {
       name,
@@ -263,8 +271,11 @@ export async function POST(request: Request) {
 
     db.offers.push(newOffer);
 
+    await syncHostelToPostgres(newHostel);
+    await syncOfferToPostgres(newOffer);
+
     if (initialApprovalStatus === 'pending') {
-      db.auditLogs.push({
+      const pendingLog = {
         id: `aud_pending_${Date.now()}`,
         actorId: sellerId,
         actorName: sellerRole || 'broker',
@@ -273,12 +284,14 @@ export async function POST(request: Request) {
         entityId: newHostelId,
         after: { name, campus, area, approvalStatus: 'pending' },
         timestamp: new Date().toISOString()
-      });
+      };
+      db.auditLogs.push(pendingLog);
+      await syncAuditLogToPostgres(pendingLog);
     }
 
     // If duplicate check was bypassed, create audit/flag log for admin review
     if (forceCreate && duplicateBypassReason) {
-      db.auditLogs.push({
+      const bypassLog = {
         id: `aud_${Date.now()}`,
         actorId: sellerId,
         actorName: sellerRole,
@@ -287,7 +300,9 @@ export async function POST(request: Request) {
         entityId: newHostelId,
         after: { reason: duplicateBypassReason },
         timestamp: new Date().toISOString()
-      });
+      };
+      db.auditLogs.push(bypassLog);
+      await syncAuditLogToPostgres(bypassLog);
     }
 
     return NextResponse.json({
