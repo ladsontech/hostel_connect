@@ -97,27 +97,53 @@ export default function HostelDetailPage() {
     setReviewSubmitting(true);
     setReviewMsg('');
 
-    const newRev: Review = {
-      id: `rev_${Date.now()}`,
-      hostelId,
-      studentId: currentUser.id,
-      studentName: currentUser.name,
-      rating: newRating,
-      text: newReviewText,
-      status: 'approved',
-      createdAt: new Date().toISOString()
-    };
-
-    setTimeout(() => {
-      setReviews(prev => [newRev, ...prev]);
+    try {
+      const res = await fetch('/api/v1/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          hostelId,
+          studentId: currentUser.id,
+          studentName: currentUser.name,
+          studentAvatar: currentUser.avatarUrl,
+          rating: newRating,
+          text: newReviewText,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.review) {
+        setReviews(prev => [data.review, ...prev]);
+        setNewReviewText('');
+        setReviewMsg('Thank you! Your review has been published.');
+      } else {
+        setReviewMsg(data.error || 'Could not publish review.');
+      }
+    } catch {
+      setReviewMsg('Network error while publishing review.');
+    } finally {
       setReviewSubmitting(false);
-      setNewReviewText('');
-      setReviewMsg('Thank you! Your review has been published.');
-    }, 500);
+    }
   };
 
-  const handleReport = (e: React.FormEvent) => {
+  const handleReport = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch('/api/v1/reports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reporterId: currentUser?.id || 'anonymous_student',
+          reporterPhone: currentUser?.phone,
+          targetType: 'hostel',
+          targetId: hostelId,
+          targetName: hostel?.name || 'Hostel Listing',
+          reason: reportReason,
+          details: reportDetails,
+        }),
+      });
+    } catch {
+      // Non-blocking UI feedback
+    }
     setReportSuccess(true);
     setTimeout(() => {
       setIsReportOpen(false);
