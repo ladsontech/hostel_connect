@@ -312,10 +312,16 @@ export default function HomePage() {
                   Hand-picked student rooms with guaranteed amenities, verified custodians & close campus proximity
                 </p>
               </div>
+
+              {/* Mobile swipe hint */}
+              <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
+                <span>Swipe</span>
+                <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+              </div>
             </div>
 
-            {/* Featured Rooms Grid (2 columns on mobile, 3 on tablet, 4 on desktop) */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {/* Featured Rooms Horizontal Line */}
+            <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
               {featuredRooms.map(item => {
                 const roomObj = item.hostel.rooms.find(r => r.id === item.roomId) || {
                   id: item.roomId,
@@ -361,6 +367,14 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center justify-center sm:justify-end gap-2">
+                {/* Mobile swipe hint */}
+                {campusBrokerRoomCards.length > 0 && (
+                  <div className="sm:hidden flex items-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
+                    <span>Swipe</span>
+                    <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+                  </div>
+                )}
+
                 {compareList.length > 0 && (
                   <button
                     onClick={() => setIsCompareOpen(true)}
@@ -374,9 +388,9 @@ export default function HomePage() {
             </div>
 
             {loading ? (
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-48 sm:h-56 rounded-2xl bg-slate-200 animate-pulse w-full" />
+                  <div key={i} className="h-64 w-[250px] sm:w-[270px] shrink-0 rounded-2xl bg-slate-200 animate-pulse" />
                 ))}
               </div>
             ) : filteredHostels.length === 0 ? (
@@ -405,7 +419,7 @@ export default function HomePage() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
                 {campusBrokerRoomCards.map(entry => (
                   <HostelCard
                     key={entry.cardKey}
@@ -436,16 +450,22 @@ export default function HomePage() {
                   {custodianAddedRoomCards.length} official room cards — unlock direct custodian phone, WhatsApp & walk-in address with no broker
                 </p>
               </div>
+
+              {/* Mobile swipe hint */}
+              <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
+                <span>Swipe</span>
+                <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+              </div>
             </div>
 
             {loading ? (
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-48 sm:h-56 rounded-2xl bg-slate-200 animate-pulse w-full" />
+                  <div key={i} className="h-64 w-[250px] sm:w-[270px] shrink-0 rounded-2xl bg-slate-200 animate-pulse" />
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
                 {custodianAddedRoomCards.map(entry => (
                   <HostelCard
                     key={entry.cardKey}
