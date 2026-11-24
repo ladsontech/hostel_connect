@@ -363,15 +363,19 @@ export default function HostelDetailPage() {
               )}
             </p>
 
-            {/* Price from + rooms available */}
-            <div className="flex items-baseline justify-between pt-1">
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-bold text-[#0f3a98]">{formatUGX(lowestRent)}</span>
-                <span className="text-xs text-slate-500 font-normal">/ Per Semester</span>
+            {/* Price from + rooms available — Clean inline layout with zero wrapping */}
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="flex items-baseline gap-1.5 whitespace-nowrap min-w-0">
+                <span className="text-[19px] sm:text-2xl font-bold text-[#0f3a98] leading-none whitespace-nowrap">
+                  {formatUGX(lowestRent)}
+                </span>
+                <span className="text-xs sm:text-[13px] text-slate-500 font-normal whitespace-nowrap leading-none">
+                  / Per Semester
+                </span>
               </div>
               {totalRooms > 0 && (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">
-                  {totalRooms} room{totalRooms !== 1 ? 's' : ''} left
+                <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap shrink-0 leading-none">
+                  {totalRooms} left
                 </span>
               )}
             </div>
