@@ -603,35 +603,37 @@ export default function HostelDetailPage() {
       </main>
 
       {/* ── Sticky Bottom CTA Bar ─────────────────────────────────────────────── */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
-        <div className="flex flex-col min-w-0">
-          <span className="text-[11px] text-slate-500 font-medium leading-none mb-0.5">Starting from</span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-[18px] font-bold text-[#0f3a98] leading-none">{formatUGX(lowestRent)}</span>
-            <span className="text-[11px] text-slate-400 font-normal">/ Sem</span>
+      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
+          {/* Price display with zero wrapping */}
+          <div className="flex flex-col shrink-0">
+            <span className="text-[11px] text-slate-500 font-medium leading-none mb-1">
+              Starting from
+            </span>
+            <div className="flex items-baseline gap-1 whitespace-nowrap">
+              <span className="text-[18px] sm:text-[20px] font-bold text-[#0f3a98] leading-none">
+                {formatUGX(lowestRent)}
+              </span>
+              <span className="text-[12px] text-slate-400 font-normal">
+                / Sem
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => setIsReportOpen(true)}
-            className="w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center hover:bg-slate-100 transition"
-            title="Report listing"
-          >
-            <FaIcon icon="fa-solid fa-triangle-exclamation" className="text-sm text-amber-500" />
-          </button>
-
+          {/* Primary Action Button */}
           <button
             onClick={handleOpenContact}
-            className="h-11 px-6 rounded-xl bg-[#0f3a98] hover:bg-[#0a2666] text-white text-sm font-semibold shadow-md flex items-center gap-2 transition active:scale-95"
+            className="flex-1 sm:flex-initial h-11 px-6 sm:px-8 rounded-xl bg-[#0f3a98] hover:bg-[#0a2666] text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap"
           >
             <FaIcon
-              icon={hasCustodian ? (isUnlocked ? 'fa-solid fa-phone' : 'fa-solid fa-lock') : 'fa-solid fa-person-walking'}
+              icon={hasCustodian ? (isUnlocked ? 'fa-solid fa-phone' : 'fa-solid fa-calendar-check') : 'fa-solid fa-person-walking'}
               className="text-xs text-[#ffbe00]"
             />
-            {hasCustodian
-              ? (isUnlocked ? 'View Contact' : 'Book Now')
-              : 'Inspect with Broker'}
+            <span>
+              {hasCustodian
+                ? (isUnlocked ? 'View Contact' : 'Book Now')
+                : 'Inspect with Broker'}
+            </span>
           </button>
         </div>
       </div>
