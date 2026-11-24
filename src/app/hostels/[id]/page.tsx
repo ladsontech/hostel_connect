@@ -623,11 +623,11 @@ export default function HostelDetailPage() {
           {/* Primary Action Button */}
           <button
             onClick={handleOpenContact}
-            className="flex-1 sm:flex-initial h-11 px-6 sm:px-8 rounded-xl bg-[#0f3a98] hover:bg-[#0a2666] text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap"
+            className="h-9 px-4 sm:px-5 rounded-lg bg-[#0f3a98] hover:bg-[#0a2666] text-white text-xs sm:text-[13px] font-medium shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap shrink-0"
           >
             <FaIcon
               icon={hasCustodian ? (isUnlocked ? 'fa-solid fa-phone' : 'fa-solid fa-calendar-check') : 'fa-solid fa-person-walking'}
-              className="text-xs text-[#ffbe00]"
+              className="text-[11px] text-[#ffbe00]"
             />
             <span>
               {hasCustodian
