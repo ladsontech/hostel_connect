@@ -312,111 +312,32 @@ export default function HomePage() {
                   Hand-picked student rooms with guaranteed amenities, verified custodians & close campus proximity
                 </p>
               </div>
-
-              {/* Mobile swipe hint */}
-              <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
-                <span>Swipe</span>
-                <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
-              </div>
             </div>
 
-            {/* Featured Rooms Cards Carousel on mobile, Grid on desktop */}
-            <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-3 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:justify-items-center snap-x snap-mandatory scroll-smooth">
-              {featuredRooms.map(item => (
-                <div
-                  key={item.roomId}
-                  className="group bg-white rounded-2xl border border-blue-200 overflow-hidden shadow-sm hover:shadow-md hover:border-[#0f3a98] transition-all flex flex-col font-sans w-[285px] max-w-[295px] shrink-0 snap-start mx-auto"
-                >
-                  {/* Image Container: Consistent 4:3 Aspect Ratio */}
-                  <div className="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
-                    <img
-                      src={item.photoUrl}
-                      alt={item.roomName}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-
-                    {/* Featured Room Badge */}
-                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#0f3a98] text-white shadow-sm border border-blue-900">
-                        <FaIcon icon="fa-solid fa-star" className="text-xs text-[#ffbe00]" />
-                        Featured Room
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-3.5 flex-1 flex flex-col justify-between">
-                    <div>
-                      {/* Shielded Area & Campus (Hostel name hidden) */}
-                      <div className="flex items-center gap-1 text-xs text-slate-500 mb-1">
-                        <FaIcon icon="fa-solid fa-location-dot" className="text-xs text-[#0f3a98] shrink-0" />
-                        <span className="truncate font-medium text-slate-700">{item.hostel.area}</span>
-                        <span className="text-slate-300">•</span>
-                        <span className="text-slate-400 truncate">{item.hostel.campus}</span>
-                      </div>
-
-                      {/* Room Name */}
-                      <Link href={`/hostels/${item.hostel.id}?room=${encodeURIComponent(item.roomId)}`}>
-                        <h3 className="font-medium text-slate-900 text-base group-hover:text-[#0f3a98] transition line-clamp-1">
-                          {item.roomName}
-                        </h3>
-                      </Link>
-
-                      {/* Vacancy & Distance Details - Stacked on separate lines */}
-                      <div className="space-y-1 text-xs text-slate-600 mt-1.5">
-                        <div className="flex items-center gap-1.5 font-medium text-[#0f3a98]">
-                          <FaIcon icon="fa-solid fa-circle-check" className="text-xs text-[#0f3a98]" />
-                          <span>{item.roomsAvailable} rooms vacant</span>
-                        </div>
-                        {item.hostel.distanceCampusApprox && (
-                          <div className="text-[11px] text-slate-500 font-normal flex items-center gap-1.5">
-                            <FaIcon icon="fa-solid fa-person-walking" className="text-[10px] text-slate-400 shrink-0" />
-                            <span className="truncate">{item.hostel.distanceCampusApprox}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Key Amenities */}
-                      <div className="flex flex-wrap items-center gap-1.5 mt-2 text-xs font-medium">
-                        {item.hostel.amenities.includes('wifi') && (
-                          <span className="inline-flex items-center gap-1 bg-[#0f3a98] text-white px-2 py-0.5 rounded text-[11px] shadow-xs">
-                            <FaIcon icon="fa-solid fa-wifi" className="text-[10px] text-white" /> WiFi
-                          </span>
-                        )}
-                        {item.hostel.amenities.includes('power_backup') && (
-                          <span className="inline-flex items-center gap-1 bg-[#ffbe00] text-white px-2 py-0.5 rounded text-[11px] shadow-xs">
-                            <FaIcon icon="fa-solid fa-bolt" className="text-[10px] text-white" /> Generator
-                          </span>
-                        )}
-                        {item.hostel.amenities.includes('water') && (
-                          <span className="inline-flex items-center gap-1 bg-[#0f3a98] text-white px-2 py-0.5 rounded text-[11px] shadow-xs">
-                            <FaIcon icon="fa-solid fa-droplet" className="text-[10px] text-white" /> Water
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Price & Contact */}
-                    <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-xs text-black font-medium tracking-normal">Per Semester</div>
-                        <div className="text-[#0f3a98] font-medium text-xs sm:text-sm truncate">
-                          {formatUGX(item.rentUgx)}
-                        </div>
-                      </div>
-
-                      <button
-                        onClick={() => handleContactClick(item.hostel)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#0f3a98] hover:bg-[#0a2666] text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition shrink-0"
-                      >
-                        <FaIcon icon="fa-solid fa-calendar-check" className="text-xs text-[#ffbe00]" />
-                        Book Now
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
+            {/* Featured Rooms Grid (2 columns on mobile, 3 on tablet, 4 on desktop) */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              {featuredRooms.map(item => {
+                const roomObj = item.hostel.rooms.find(r => r.id === item.roomId) || {
+                  id: item.roomId,
+                  hostelId: item.hostel.id,
+                  name: item.roomName,
+                  type: item.roomType,
+                  rentUgx: item.rentUgx,
+                  roomsTotal: 10,
+                  roomsAvailable: item.roomsAvailable,
+                  updatedAt: '',
+                  updatedBy: ''
+                };
+                return (
+                  <HostelCard
+                    key={`featured_${item.roomId}`}
+                    hostel={item.hostel}
+                    room={roomObj}
+                    isShortlisted={shortlist.includes(item.hostel.id)}
+                    onToggleShortlist={handleToggleShortlist}
+                  />
+                );
+              })}
             </div>
           </div>
         )}
@@ -440,14 +361,6 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center justify-center sm:justify-end gap-2">
-                {/* Mobile swipe hint */}
-                {campusBrokerRoomCards.length > 0 && (
-                  <div className="sm:hidden flex items-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
-                    <span>Swipe</span>
-                    <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
-                  </div>
-                )}
-
                 {compareList.length > 0 && (
                   <button
                     onClick={() => setIsCompareOpen(true)}
@@ -461,9 +374,9 @@ export default function HomePage() {
             </div>
 
             {loading ? (
-              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-3 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:justify-items-center snap-x snap-mandatory scroll-smooth">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-[430px] w-[285px] max-w-[295px] shrink-0 snap-start rounded-2xl bg-slate-200 animate-pulse mx-auto" />
+                  <div key={i} className="h-48 sm:h-56 rounded-2xl bg-slate-200 animate-pulse w-full" />
                 ))}
               </div>
             ) : filteredHostels.length === 0 ? (
@@ -492,7 +405,7 @@ export default function HomePage() {
                 </button>
               </div>
             ) : (
-              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-3 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:justify-items-center snap-x snap-mandatory scroll-smooth">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {campusBrokerRoomCards.map(entry => (
                   <HostelCard
                     key={entry.cardKey}
@@ -501,9 +414,6 @@ export default function HomePage() {
                     roomIndex={entry.roomIndex}
                     isShortlisted={shortlist.includes(entry.hostel.id)}
                     onToggleShortlist={handleToggleShortlist}
-                    isComparing={compareList.includes(entry.hostel.id)}
-                    onToggleCompare={handleToggleCompare}
-                    onContactClick={handleContactClick}
                   />
                 ))}
               </div>
@@ -526,22 +436,16 @@ export default function HomePage() {
                   {custodianAddedRoomCards.length} official room cards — unlock direct custodian phone, WhatsApp & walk-in address with no broker
                 </p>
               </div>
-
-              {/* Mobile swipe hint */}
-              <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
-                <span>Swipe</span>
-                <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
-              </div>
             </div>
 
             {loading ? (
-              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-3 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:justify-items-center snap-x snap-mandatory scroll-smooth">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-[430px] w-[285px] max-w-[295px] shrink-0 snap-start rounded-2xl bg-slate-200 animate-pulse mx-auto" />
+                  <div key={i} className="h-48 sm:h-56 rounded-2xl bg-slate-200 animate-pulse w-full" />
                 ))}
               </div>
             ) : (
-              <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-3 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:justify-items-center snap-x snap-mandatory scroll-smooth">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {custodianAddedRoomCards.map(entry => (
                   <HostelCard
                     key={entry.cardKey}
@@ -550,9 +454,6 @@ export default function HomePage() {
                     roomIndex={entry.roomIndex}
                     isShortlisted={shortlist.includes(entry.hostel.id)}
                     onToggleShortlist={handleToggleShortlist}
-                    isComparing={compareList.includes(entry.hostel.id)}
-                    onToggleCompare={handleToggleCompare}
-                    onContactClick={handleContactClick}
                   />
                 ))}
               </div>

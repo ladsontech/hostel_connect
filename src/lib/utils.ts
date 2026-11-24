@@ -112,6 +112,56 @@ export function matchesIndividualRoomType(room: { type?: string }, roomType?: st
   return room.type === roomType;
 }
 
+/**
+ * Formats a clean, readable property listing title with room type, gender policy, and area location
+ * e.g., "Single Self Contained Room in Banda", "Double Room for Girls in Banda", "Single Room in Kikoni"
+ */
+export function formatPropertyCardTitle(hostel: Hostel, room?: RoomType): string {
+  const area = hostel.area || hostel.campus || 'Kampala';
+  const isGirls = hostel.genderPolicy === 'girls_only';
+  const isBoys = hostel.genderPolicy === 'boys_only';
+
+  if (!room) {
+    if (isGirls) return `Hostel for Girls in ${area}`;
+    if (isBoys) return `Hostel for Boys in ${area}`;
+    return `Student Hostel in ${area}`;
+  }
+
+  // Normalize room name e.g. "Single Self-Contained" -> "Single Self Contained"
+  let baseName = room.name
+    .replace(/[-_]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Ensure "Room" is in the room descriptor
+  let roomPart = baseName;
+  if (!/\broom\b/i.test(roomPart)) {
+    // If it has "with Balcony" or similar, insert Room before "with"
+    if (/\bwith\b/i.test(roomPart)) {
+      roomPart = roomPart.replace(/\bwith\b/i, 'Room with');
+    } else {
+      roomPart = `${roomPart} Room`;
+    }
+  }
+
+  // Insert gender qualifier if not already present
+  if (isGirls && !/girl/i.test(roomPart)) {
+    if (/\bwith\b/i.test(roomPart)) {
+      roomPart = roomPart.replace(/\bwith\b/i, 'for Girls with');
+    } else {
+      roomPart = `${roomPart} for Girls`;
+    }
+  } else if (isBoys && !/boy/i.test(roomPart)) {
+    if (/\bwith\b/i.test(roomPart)) {
+      roomPart = roomPart.replace(/\bwith\b/i, 'for Boys with');
+    } else {
+      roomPart = `${roomPart} for Boys`;
+    }
+  }
+
+  return `${roomPart} in ${area}`;
+}
+
 export interface RoomCardEntry {
   cardKey: string;
   hostel: Hostel;
