@@ -305,10 +305,10 @@ export default function HomePage() {
                 <div className="hidden sm:flex items-center justify-start mb-0.5">
                   <span className="text-xs text-slate-500 font-normal">Direct Custodian Verified</span>
                 </div>
-                <h2 className="text-[25px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
+                <h2 className="text-[23px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
                   Featured Hostels & Rooms
                 </h2>
-                <p className="text-[17px] text-slate-500 font-normal mt-1 line-clamp-1 sm:line-clamp-none max-w-xl text-center sm:text-left leading-snug">
+                <p className="text-[20px] text-slate-500 font-normal mt-1 line-clamp-1 sm:line-clamp-none max-w-xl text-center sm:text-left leading-snug">
                   Hand-picked student rooms with guaranteed amenities, verified custodians & close campus proximity
                 </p>
               </div>
@@ -358,10 +358,10 @@ export default function HomePage() {
           <div id="explore">
             <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-2.5 sm:gap-3 mb-4">
               <div className="min-w-0 flex flex-col items-center sm:items-start">
-                <h2 className="text-[25px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
+                <h2 className="text-[23px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
                   {filters.campus ? `Just For You • ${filters.campus}` : 'Just For You'}
                 </h2>
-                <p className="text-[17px] text-slate-500 font-normal mt-1 text-center sm:text-left leading-snug">
+                <p className="text-[20px] text-slate-500 font-normal mt-1 text-center sm:text-left leading-snug">
                   {campusBrokerRoomCards.length} curated rooms matched to your campus &amp; budget
                 </p>
               </div>
@@ -443,10 +443,10 @@ export default function HomePage() {
                 <div className="hidden sm:flex items-center justify-start gap-2 mb-1">
                   <span className="text-xs text-slate-500 font-normal">Self-Approach • Zero Brokers</span>
                 </div>
-                <h2 className="text-[25px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
+                <h2 className="text-[23px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
                   Hostels Added by Custodians
                 </h2>
-                <p className="text-[17px] text-slate-500 font-normal mt-1 line-clamp-1 sm:line-clamp-none max-w-2xl text-center sm:text-left leading-snug">
+                <p className="text-[20px] text-slate-500 font-normal mt-1 line-clamp-1 sm:line-clamp-none max-w-2xl text-center sm:text-left leading-snug">
                   {custodianAddedRoomCards.length} official room cards — unlock direct custodian phone, WhatsApp & walk-in address with no broker
                 </p>
               </div>
