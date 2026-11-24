@@ -17,55 +17,6 @@ export default function Navbar({ onOpenAuth, shortlistCount = 0, onOpenCompare }
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      {/* Top Uganda Notice & Role Switcher Bar */}
-      <div className="bg-[#0f3a98] text-white text-xs py-2 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-normal text-[#ffbe00]">
-              <FaIcon icon="fa-solid fa-location-dot" className="text-xs text-[#ffbe00]" />
-              Uganda University Hostel Marketplace
-            </span>
-            <span className="hidden md:inline text-blue-100 font-normal">• Makerere, MUBS, Kyambogo & more</span>
-          </div>
-
-          {/* Quick Role Switcher for testing all 4 roles */}
-          <div className="flex items-center gap-1 bg-[#0a2666] p-1 rounded-lg border border-blue-900 text-xs">
-            <span className="text-[11px] text-blue-200 px-1.5 hidden sm:inline font-normal">Role View:</span>
-            <button
-              onClick={() => switchRole('student')}
-              className={`px-2 py-0.5 rounded text-[11px] transition ${
-                currentUser?.role === 'student' ? 'bg-[#ffbe00] text-[#0f3a98] font-medium' : 'text-blue-100 hover:text-white font-normal'
-              }`}
-            >
-              Student
-            </button>
-            <button
-              onClick={() => switchRole('custodian')}
-              className={`px-2 py-0.5 rounded text-[11px] transition ${
-                currentUser?.role === 'custodian' ? 'bg-[#ffbe00] text-[#0f3a98] font-medium' : 'text-blue-100 hover:text-white font-normal'
-              }`}
-            >
-              Custodian
-            </button>
-            <button
-              onClick={() => switchRole('broker')}
-              className={`px-2 py-0.5 rounded text-[11px] transition ${
-                currentUser?.role === 'broker' ? 'bg-[#ffbe00] text-[#0f3a98] font-medium' : 'text-blue-100 hover:text-white font-normal'
-              }`}
-            >
-              Broker
-            </button>
-            <button
-              onClick={() => switchRole('admin')}
-              className={`px-2 py-0.5 rounded text-[11px] transition ${
-                currentUser?.role === 'admin' ? 'bg-[#ffbe00] text-[#0f3a98] font-medium' : 'text-blue-100 hover:text-white font-normal'
-              }`}
-            >
-              Admin
-            </button>
-          </div>
-        </div>
-      </div>
 
       {/* Main Nav */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
