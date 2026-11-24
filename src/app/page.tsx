@@ -390,7 +390,7 @@ export default function HomePage() {
             {loading ? (
               <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-64 w-[250px] sm:w-[270px] shrink-0 rounded-2xl bg-slate-200 animate-pulse" />
+                  <div key={i} className="h-[290px] w-[250px] sm:w-[270px] shrink-0 rounded-2xl bg-slate-200 animate-pulse" />
                 ))}
               </div>
             ) : filteredHostels.length === 0 ? (
@@ -461,7 +461,7 @@ export default function HomePage() {
             {loading ? (
               <div className="flex overflow-x-auto gap-4 pb-4 pt-1 px-1 sm:px-0 scroll-smooth snap-x snap-mandatory">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-64 w-[250px] sm:w-[270px] shrink-0 rounded-2xl bg-slate-200 animate-pulse" />
+                  <div key={i} className="h-[290px] w-[250px] sm:w-[270px] shrink-0 rounded-2xl bg-slate-200 animate-pulse" />
                 ))}
               </div>
             ) : (

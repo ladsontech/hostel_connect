@@ -33,10 +33,10 @@ export default function HostelCard({
   return (
     <Link
       href={detailHref}
-      className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0f3a98] transition-all flex flex-col font-sans w-[250px] sm:w-[270px] shrink-0 snap-start select-none"
+      className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0f3a98] transition-all flex flex-col font-sans w-[250px] sm:w-[270px] h-[290px] shrink-0 snap-start select-none"
     >
-      {/* Image Container: Clean 4:3 Aspect Ratio */}
-      <div className="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+      {/* Image Container: Clean 190px height for unified 290px total card height */}
+      <div className="relative w-full h-[190px] bg-slate-100 overflow-hidden shrink-0">
         {coverPhoto ? (
           <img
             src={coverPhoto.url}
@@ -90,14 +90,14 @@ export default function HostelCard({
       </div>
 
       {/* Card Body - Ultra Clean: Title with Location & Pricing on Same Line */}
-      <div className="p-3 flex-1 flex flex-col justify-between">
+      <div className="p-3 flex-1 flex flex-col justify-between min-h-0">
         {/* Title of property with its location */}
         <h3 className="font-semibold text-slate-900 text-xs sm:text-sm group-hover:text-[#0f3a98] transition line-clamp-2 leading-tight">
           {cardTitle}
         </h3>
 
         {/* Price and / Per Semester on the EXACT same line */}
-        <div className="flex items-baseline gap-1.5 mt-2 pt-1 text-slate-900 flex-nowrap">
+        <div className="flex items-baseline gap-1.5 pt-1 text-slate-900 flex-nowrap">
           <span className="text-xs sm:text-sm font-bold text-[#0f3a98] whitespace-nowrap">
             {formatUGX(rent)}
           </span>
