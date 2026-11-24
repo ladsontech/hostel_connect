@@ -50,21 +50,6 @@ export default function HostelCard({
           </div>
         )}
 
-        {/* Pill Badge on Top-Left (Brand new / Custodian Verified) */}
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-1">
-          {hostel.status === 'claimed' ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#0f3a98] text-white shadow-xs">
-              <FaIcon icon="fa-solid fa-shield-halved" className="text-[10px] text-[#ffbe00]" />
-              <span>Custodian</span>
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#7c3aed] text-white shadow-xs">
-              <FaIcon icon="fa-solid fa-bolt" className="text-[10px] text-[#ffbe00]" />
-              <span>Brand new</span>
-            </span>
-          )}
-        </div>
-
         {/* Shortlist Heart Action on Top-Right */}
         {onToggleShortlist && (
           <button
