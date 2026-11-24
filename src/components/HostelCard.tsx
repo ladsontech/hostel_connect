@@ -74,19 +74,19 @@ export default function HostelCard({
         )}
       </div>
 
-      {/* Card Body - Prominent Typography without being overly bold */}
+      {/* Card Body - Prominent Typography with High Readability */}
       <div className="px-3.5 py-3 flex-1 flex flex-col justify-between min-h-0">
         {/* Title of property with its location */}
-        <h3 className="font-semibold text-slate-800 text-[14px] sm:text-[15px] group-hover:text-[#0f3a98] transition line-clamp-2 leading-snug">
+        <h3 className="font-semibold text-slate-800 text-[15px] sm:text-[16px] group-hover:text-[#0f3a98] transition line-clamp-2 leading-snug">
           {cardTitle}
         </h3>
 
         {/* Price and / Per Semester on the EXACT same line - Clean & Balanced */}
         <div className="flex items-baseline gap-1.5 pt-1 text-slate-900 flex-nowrap">
-          <span className="text-[15px] sm:text-base font-bold text-[#0f3a98] whitespace-nowrap">
+          <span className="text-[16px] sm:text-[17px] font-bold text-[#0f3a98] whitespace-nowrap">
             {formatUGX(rent)}
           </span>
-          <span className="text-xs sm:text-[13px] text-slate-500 font-normal whitespace-nowrap">
+          <span className="text-[12px] sm:text-[13px] text-slate-500 font-normal whitespace-nowrap">
             / Per Semester
           </span>
         </div>
