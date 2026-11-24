@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
+import { ensurePostgresHydrated } from '@/lib/pg-sync';
 import {
   INITIAL_HOSTELS,
   INITIAL_LEADS,
@@ -315,6 +316,9 @@ export async function POST() {
         },
       });
     }
+
+    // Refresh runtime store cache from PostgreSQL so API instantly reflects new records
+    await ensurePostgresHydrated(true);
 
     return NextResponse.json({
       success: true,

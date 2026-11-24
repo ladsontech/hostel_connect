@@ -12,6 +12,7 @@ import Footer from '@/components/Footer';
 import UniMarketCarousel from '@/components/UniMarketCarousel';
 import HeroCarousel from '@/components/HeroCarousel';
 import { Hostel, Offer } from '@/types';
+import { INITIAL_HOSTELS } from '@/lib/data-store';
 import { useAuth } from '@/lib/auth-context';
 import { expandHostelsToRoomCards, formatUGX, matchesIndividualRoomType, matchesRoomTypeFilter } from '@/lib/utils';
 import FaIcon from '@/components/FaIcon';
@@ -19,9 +20,9 @@ import FaIcon from '@/components/FaIcon';
 export default function HomePage() {
   const { currentUser } = useAuth();
   
-  // Data states
-  const [hostels, setHostels] = useState<Hostel[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Data states - Initialize with verified dummy dataset for instant paint with zero empty flash
+  const [hostels, setHostels] = useState<Hostel[]>(INITIAL_HOSTELS);
+  const [loading, setLoading] = useState(false);
 
   // Shortlist & Compare states
   const [shortlist, setShortlist] = useState<string[]>([]);
@@ -49,15 +50,14 @@ export default function HomePage() {
   });
 
   const loadHostels = async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/v1/hostels');
       const data = await res.json();
-      if (data.success) {
+      if (data.success && Array.isArray(data.hostels) && data.hostels.length > 0) {
         setHostels(data.hostels);
       }
     } catch (e) {
-      console.error('Failed to load hostels', e);
+      console.error('Failed to load hostels from database', e);
     } finally {
       setLoading(false);
     }

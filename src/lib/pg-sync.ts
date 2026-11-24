@@ -34,9 +34,13 @@ const globalForSync = globalThis as unknown as {
  * so all restarts and deployments load real persisted data from Coolify Postgres.
  */
 export async function ensurePostgresHydrated(forceRefresh = false): Promise<void> {
-  if (globalForSync.__hcPgHydrated && !forceRefresh) return;
-  if (globalForSync.__hcPgHydratingPromise && !forceRefresh) {
-    return globalForSync.__hcPgHydratingPromise;
+  if (forceRefresh) {
+    globalForSync.__hcPgHydrated = false;
+  } else {
+    if (globalForSync.__hcPgHydrated) return;
+    if (globalForSync.__hcPgHydratingPromise) {
+      return globalForSync.__hcPgHydratingPromise;
+    }
   }
 
   globalForSync.__hcPgHydratingPromise = (async () => {

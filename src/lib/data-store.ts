@@ -98,6 +98,36 @@ export const INITIAL_USERS: User[] = [
     createdAt: '2026-01-16T10:30:00Z'
   },
   {
+    id: 'usr_custodian_jb',
+    phone: '+256772999111',
+    name: 'John Baptist Mugalu',
+    role: 'custodian',
+    status: 'active',
+    isVerified: true,
+    businessName: 'JB Hostel Management',
+    createdAt: '2026-01-18T10:00:00Z'
+  },
+  {
+    id: 'usr_custodian_akamwesi',
+    phone: '+256703444555',
+    name: 'Ronald Tumwine',
+    role: 'custodian',
+    status: 'active',
+    isVerified: true,
+    businessName: 'Akamwesi Complexes Ltd',
+    createdAt: '2026-01-19T11:00:00Z'
+  },
+  {
+    id: 'usr_custodian_valley',
+    phone: '+256782666777',
+    name: 'Esther Nabukenya',
+    role: 'custodian',
+    status: 'active',
+    isVerified: true,
+    businessName: 'Valley Courts Residence',
+    createdAt: '2026-01-20T12:00:00Z'
+  },
+  {
     id: 'usr_broker_brian',
     phone: '+256755888999',
     name: 'Brian Kigozi (Campus Scout)',
@@ -652,6 +682,387 @@ export const INITIAL_HOSTELS: Hostel[] = [
     createdAt: '2026-01-16T10:30:00Z',
     viewCount: 840,
     saveCount: 175
+  },
+  {
+    id: 'hst_jb',
+    name: 'JB Hostel',
+    normalizedName: 'jb',
+    description: 'Modern and lively student complex in Kikoni. Features self-contained rooms, perimeter security with biometric entry, swimming pool, clean cafeteria, and free scheduled shuttle to Makerere campus.',
+    lat: 0.3372,
+    lng: 32.5630,
+    address: 'Kikoni, Near Caltec Gate',
+    landmark: 'Opposite Douglas Villa',
+    area: 'Kikoni',
+    campus: 'Makerere University',
+    distanceCampusApprox: '5 min walk to Makerere Western Gate',
+    status: 'claimed',
+    approvalStatus: 'approved',
+    verifiedOwnerId: 'usr_custodian_jb',
+    ratingAvg: 4.7,
+    ratingCount: 32,
+    genderPolicy: 'mixed',
+    amenities: ['water', 'security', 'wifi', 'power_backup', 'meals', 'shuttle', 'gym'],
+    photos: [
+      {
+        id: 'p21',
+        url: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80',
+        caption: 'JB Hostel Main Courtyard',
+        isCover: true,
+        order: 1
+      },
+      {
+        id: 'p22',
+        url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Modern Self-contained Single Room',
+        isCover: false,
+        order: 2
+      }
+    ],
+    rooms: [
+      {
+        id: 'rm_jb_single_sc',
+        hostelId: 'hst_jb',
+        name: 'Single Self-Contained',
+        type: 'self_contained_single',
+        rentUgx: 1600000,
+        roomsTotal: 45,
+        roomsAvailable: 6,
+        updatedAt: '2026-02-06T11:00:00Z',
+        updatedBy: 'usr_custodian_jb'
+      },
+      {
+        id: 'rm_jb_double_sc',
+        hostelId: 'hst_jb',
+        name: 'Double Self-Contained',
+        type: 'self_contained_double',
+        rentUgx: 1150000,
+        roomsTotal: 70,
+        roomsAvailable: 12,
+        updatedAt: '2026-02-06T11:00:00Z',
+        updatedBy: 'usr_custodian_jb'
+      }
+    ],
+    lastAvailabilityConfirmedAt: '2026-02-06T11:00:00Z',
+    createdAt: '2026-01-18T10:00:00Z',
+    viewCount: 1120,
+    saveCount: 245
+  },
+  {
+    id: 'hst_akamwesi',
+    name: 'Akamwesi Hostel',
+    normalizedName: 'akamwesi',
+    description: 'Multi-storey premier hostel located in Wandegeya. Offers panoramic views of Kampala, elevator access, fully equipped fitness gym, CCTV surveillance, private balconies, and dedicated quiet study library.',
+    lat: 0.3395,
+    lng: 32.5680,
+    address: 'Wandegeya - Nakulabye Link Road',
+    landmark: '500m from Wandegeya Market',
+    area: 'Wandegeya',
+    campus: 'Makerere University',
+    distanceCampusApprox: '6 min walk to Makerere Main Gate',
+    status: 'claimed',
+    approvalStatus: 'approved',
+    verifiedOwnerId: 'usr_custodian_akamwesi',
+    ratingAvg: 4.8,
+    ratingCount: 41,
+    genderPolicy: 'mixed',
+    amenities: ['water', 'security', 'wifi', 'power_backup', 'gym', 'meals'],
+    photos: [
+      {
+        id: 'p23',
+        url: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Akamwesi Complex Facade',
+        isCover: true,
+        order: 1
+      },
+      {
+        id: 'p24',
+        url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Balcony Single Room with Study Area',
+        isCover: false,
+        order: 2
+      }
+    ],
+    rooms: [
+      {
+        id: 'rm_aka_single_sc',
+        hostelId: 'hst_akamwesi',
+        name: 'Single Self-Contained with Balcony',
+        type: 'self_contained_single',
+        rentUgx: 1900000,
+        roomsTotal: 55,
+        roomsAvailable: 7,
+        updatedAt: '2026-02-06T12:00:00Z',
+        updatedBy: 'usr_custodian_akamwesi'
+      },
+      {
+        id: 'rm_aka_double_sc',
+        hostelId: 'hst_akamwesi',
+        name: 'Double Self-Contained',
+        type: 'self_contained_double',
+        rentUgx: 1300000,
+        roomsTotal: 80,
+        roomsAvailable: 15,
+        updatedAt: '2026-02-06T12:00:00Z',
+        updatedBy: 'usr_custodian_akamwesi'
+      }
+    ],
+    lastAvailabilityConfirmedAt: '2026-02-06T12:00:00Z',
+    createdAt: '2026-01-19T11:00:00Z',
+    viewCount: 1350,
+    saveCount: 290
+  },
+  {
+    id: 'hst_valley_courts',
+    name: 'Valley Courts Hostel',
+    normalizedName: 'valley courts',
+    description: 'Top-rated student residence situated right beside MUBS Small Gate in Nakawa. Fast fiber WiFi, continuous water pressure, standby solar & generator power, and spacious self-contained rooms.',
+    lat: 0.3280,
+    lng: 32.6210,
+    address: 'Kataza Close, Nakawa',
+    landmark: 'Near MUBS Small Gate',
+    area: 'Nakawa',
+    campus: 'MUBS',
+    distanceCampusApprox: '2 min walk to MUBS Small Gate',
+    status: 'claimed',
+    approvalStatus: 'approved',
+    verifiedOwnerId: 'usr_custodian_valley',
+    ratingAvg: 4.7,
+    ratingCount: 35,
+    genderPolicy: 'mixed',
+    amenities: ['water', 'security', 'wifi', 'power_backup'],
+    photos: [
+      {
+        id: 'p25',
+        url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Valley Courts Residence Frontage',
+        isCover: true,
+        order: 1
+      },
+      {
+        id: 'p26',
+        url: 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef3?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Spacious Single Suite',
+        isCover: false,
+        order: 2
+      }
+    ],
+    rooms: [
+      {
+        id: 'rm_val_single_sc',
+        hostelId: 'hst_valley_courts',
+        name: 'Single Self-Contained Room',
+        type: 'self_contained_single',
+        rentUgx: 1350000,
+        roomsTotal: 40,
+        roomsAvailable: 5,
+        updatedAt: '2026-02-06T10:00:00Z',
+        updatedBy: 'usr_custodian_valley'
+      },
+      {
+        id: 'rm_val_double_sc',
+        hostelId: 'hst_valley_courts',
+        name: 'Double Self-Contained Room',
+        type: 'self_contained_double',
+        rentUgx: 900000,
+        roomsTotal: 60,
+        roomsAvailable: 11,
+        updatedAt: '2026-02-06T10:00:00Z',
+        updatedBy: 'usr_custodian_valley'
+      }
+    ],
+    lastAvailabilityConfirmedAt: '2026-02-06T10:00:00Z',
+    createdAt: '2026-01-20T12:00:00Z',
+    viewCount: 960,
+    saveCount: 210
+  },
+  {
+    id: 'hst_bavarian',
+    name: 'Bavarian Hostel',
+    normalizedName: 'bavarian',
+    description: 'Spacious, highly secure student accommodation in Banda catering to Kyambogo University students. Ample security guards, clean running water reservoirs, study lounges, and motorbike parking.',
+    lat: 0.3525,
+    lng: 32.6340,
+    address: 'Banda Zone 1, Kyambogo',
+    landmark: 'Near Kyambogo Main Sports Ground',
+    area: 'Banda',
+    campus: 'Kyambogo University',
+    distanceCampusApprox: '5 min walk to Kyambogo East Gate',
+    status: 'unclaimed',
+    approvalStatus: 'approved',
+    ratingAvg: 4.4,
+    ratingCount: 16,
+    genderPolicy: 'mixed',
+    amenities: ['water', 'security', 'wifi', 'power_backup'],
+    photos: [
+      {
+        id: 'p27',
+        url: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Bavarian Compound & Gate',
+        isCover: true,
+        order: 1
+      },
+      {
+        id: 'p28',
+        url: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Bavarian Single Room',
+        isCover: false,
+        order: 2
+      }
+    ],
+    rooms: [
+      {
+        id: 'rm_bav_single',
+        hostelId: 'hst_bavarian',
+        name: 'Single Room',
+        type: 'single',
+        rentUgx: 850000,
+        roomsTotal: 30,
+        roomsAvailable: 4,
+        updatedAt: '2026-02-04T13:00:00Z',
+        updatedBy: 'system'
+      },
+      {
+        id: 'rm_bav_double',
+        hostelId: 'hst_bavarian',
+        name: 'Double Room',
+        type: 'double',
+        rentUgx: 620000,
+        roomsTotal: 45,
+        roomsAvailable: 8,
+        updatedAt: '2026-02-04T13:00:00Z',
+        updatedBy: 'system'
+      }
+    ],
+    lastAvailabilityConfirmedAt: '2026-02-04T13:00:00Z',
+    createdAt: '2026-01-21T14:00:00Z',
+    viewCount: 470,
+    saveCount: 82
+  },
+  {
+    id: 'hst_st_michael',
+    name: 'St. Michael Hostel',
+    normalizedName: 'st michael',
+    description: 'Cozy, gated student hostel located in Kansanga, just 300 meters from KIU main gate. Features secure fencing, water tanks, fast WiFi, and serene reading environment.',
+    lat: 0.2910,
+    lng: 32.6050,
+    address: 'Kansanga, Nabutiti Lane',
+    landmark: 'Behind KIU Main Library',
+    area: 'Kansanga',
+    campus: 'KIU',
+    distanceCampusApprox: '3 min walk to KIU Main Gate',
+    status: 'unclaimed',
+    approvalStatus: 'approved',
+    ratingAvg: 4.3,
+    ratingCount: 12,
+    genderPolicy: 'mixed',
+    amenities: ['water', 'security', 'wifi'],
+    photos: [
+      {
+        id: 'p29',
+        url: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80',
+        caption: 'St. Michael Compound Exterior',
+        isCover: true,
+        order: 1
+      },
+      {
+        id: 'p30',
+        url: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Single Room with Study Table',
+        isCover: false,
+        order: 2
+      }
+    ],
+    rooms: [
+      {
+        id: 'rm_stm_single',
+        hostelId: 'hst_st_michael',
+        name: 'Single Self-Contained',
+        type: 'self_contained_single',
+        rentUgx: 900000,
+        roomsTotal: 25,
+        roomsAvailable: 5,
+        updatedAt: '2026-02-03T15:00:00Z',
+        updatedBy: 'system'
+      },
+      {
+        id: 'rm_stm_double',
+        hostelId: 'hst_st_michael',
+        name: 'Double Room',
+        type: 'double',
+        rentUgx: 680000,
+        roomsTotal: 35,
+        roomsAvailable: 9,
+        updatedAt: '2026-02-03T15:00:00Z',
+        updatedBy: 'system'
+      }
+    ],
+    lastAvailabilityConfirmedAt: '2026-02-03T15:00:00Z',
+    createdAt: '2026-01-23T11:00:00Z',
+    viewCount: 390,
+    saveCount: 65
+  },
+  {
+    id: 'hst_prestige',
+    name: 'Prestige Hostel Mukono',
+    normalizedName: 'prestige mukono',
+    description: 'Tranquil and secure student hostel in Mukono for UCU students. Lush compound, private balconies, DSTV student recreation lounge, reliable backup water, and 24/7 security patrol.',
+    lat: 0.3560,
+    lng: 32.7445,
+    address: 'Bishop Tucker Road, Mukono',
+    landmark: '400m from UCU Main Administration Block',
+    area: 'Kauga',
+    campus: 'Uganda Christian University',
+    distanceCampusApprox: '4 min walk to UCU Main Gate',
+    status: 'unclaimed',
+    approvalStatus: 'approved',
+    ratingAvg: 4.6,
+    ratingCount: 22,
+    genderPolicy: 'mixed',
+    amenities: ['water', 'security', 'wifi', 'power_backup'],
+    photos: [
+      {
+        id: 'p31',
+        url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Prestige Hostel Garden View',
+        isCover: true,
+        order: 1
+      },
+      {
+        id: 'p32',
+        url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80',
+        caption: 'Well-lit Executive Single Room',
+        isCover: false,
+        order: 2
+      }
+    ],
+    rooms: [
+      {
+        id: 'rm_pres_single',
+        hostelId: 'hst_prestige',
+        name: 'Single Self-Contained',
+        type: 'self_contained_single',
+        rentUgx: 1000000,
+        roomsTotal: 28,
+        roomsAvailable: 4,
+        updatedAt: '2026-02-05T09:00:00Z',
+        updatedBy: 'system'
+      },
+      {
+        id: 'rm_pres_double',
+        hostelId: 'hst_prestige',
+        name: 'Double Self-Contained',
+        type: 'self_contained_double',
+        rentUgx: 720000,
+        roomsTotal: 40,
+        roomsAvailable: 10,
+        updatedAt: '2026-02-05T09:00:00Z',
+        updatedBy: 'system'
+      }
+    ],
+    lastAvailabilityConfirmedAt: '2026-02-05T09:00:00Z',
+    createdAt: '2026-01-25T14:00:00Z',
+    viewCount: 510,
+    saveCount: 110
   }
 ];
 
@@ -742,6 +1153,57 @@ export const INITIAL_OFFERS: Offer[] = [
     residentType: 'communal',
     createdAt: '2026-01-18T14:30:00Z',
     responseRatePct: 88
+  },
+  // JB Hostel Custodian
+  {
+    id: 'off_jb_custodian',
+    hostelId: 'hst_jb',
+    userId: 'usr_custodian_jb',
+    userName: 'John Baptist Mugalu (JB Warden)',
+    userRole: 'custodian',
+    isVerified: true,
+    isAuthorised: true,
+    accessFeeUgx: 0,
+    contactPhone: '+256772999111',
+    whatsapp: '+256772999111',
+    status: 'active',
+    notes: 'Direct JB Custodian desk open daily 8am - 6pm.',
+    createdAt: '2026-01-18T10:00:00Z',
+    responseRatePct: 97
+  },
+  // Akamwesi Custodian
+  {
+    id: 'off_aka_custodian',
+    hostelId: 'hst_akamwesi',
+    userId: 'usr_custodian_akamwesi',
+    userName: 'Ronald Tumwine (Chief Warden)',
+    userRole: 'custodian',
+    isVerified: true,
+    isAuthorised: true,
+    accessFeeUgx: 0,
+    contactPhone: '+256703444555',
+    whatsapp: '+256703444555',
+    status: 'active',
+    notes: 'Akamwesi administration desk at reception.',
+    createdAt: '2026-01-19T11:00:00Z',
+    responseRatePct: 96
+  },
+  // Valley Courts Custodian
+  {
+    id: 'off_val_custodian',
+    hostelId: 'hst_valley_courts',
+    userId: 'usr_custodian_valley',
+    userName: 'Esther Nabukenya (Custodian)',
+    userRole: 'custodian',
+    isVerified: true,
+    isAuthorised: true,
+    accessFeeUgx: 0,
+    contactPhone: '+256782666777',
+    whatsapp: '+256782666777',
+    status: 'active',
+    notes: 'Valley Courts office beside MUBS small gate.',
+    createdAt: '2026-01-20T12:00:00Z',
+    responseRatePct: 98
   }
 ];
 
