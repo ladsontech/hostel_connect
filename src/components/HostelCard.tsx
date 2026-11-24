@@ -35,8 +35,8 @@ export default function HostelCard({
       href={detailHref}
       className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0f3a98] transition-all flex flex-col font-sans w-[250px] sm:w-[270px] h-[290px] shrink-0 snap-start select-none"
     >
-      {/* Image Container: Clean 190px height for unified 290px total card height */}
-      <div className="relative w-full h-[190px] bg-slate-100 overflow-hidden shrink-0">
+      {/* Image Container: 180px height gives extra vertical breathing room for bigger text in 290px card */}
+      <div className="relative w-full h-[180px] bg-slate-100 overflow-hidden shrink-0">
         {coverPhoto ? (
           <img
             src={coverPhoto.url}
@@ -53,13 +53,13 @@ export default function HostelCard({
         {/* Pill Badge on Top-Left (Brand new / Custodian Verified) */}
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1">
           {hostel.status === 'claimed' ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold bg-[#0f3a98] text-white shadow-xs">
-              <FaIcon icon="fa-solid fa-shield-halved" className="text-[9px] text-[#ffbe00]" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#0f3a98] text-white shadow-xs">
+              <FaIcon icon="fa-solid fa-shield-halved" className="text-[10px] text-[#ffbe00]" />
               <span>Custodian</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold bg-[#7c3aed] text-white shadow-xs">
-              <FaIcon icon="fa-solid fa-bolt" className="text-[9px] text-[#ffbe00]" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#7c3aed] text-white shadow-xs">
+              <FaIcon icon="fa-solid fa-bolt" className="text-[10px] text-[#ffbe00]" />
               <span>Brand new</span>
             </span>
           )}
@@ -89,19 +89,19 @@ export default function HostelCard({
         )}
       </div>
 
-      {/* Card Body - Ultra Clean: Title with Location & Pricing on Same Line */}
-      <div className="p-3 flex-1 flex flex-col justify-between min-h-0">
+      {/* Card Body - Prominent & Visible Typography */}
+      <div className="px-3.5 py-3 flex-1 flex flex-col justify-between min-h-0">
         {/* Title of property with its location */}
-        <h3 className="font-semibold text-slate-900 text-xs sm:text-sm group-hover:text-[#0f3a98] transition line-clamp-2 leading-tight">
+        <h3 className="font-bold text-slate-900 text-[14px] sm:text-[15px] group-hover:text-[#0f3a98] transition line-clamp-2 leading-snug tracking-tight">
           {cardTitle}
         </h3>
 
-        {/* Price and / Per Semester on the EXACT same line */}
+        {/* Price and / Per Semester on the EXACT same line - Bigger & More Visible */}
         <div className="flex items-baseline gap-1.5 pt-1 text-slate-900 flex-nowrap">
-          <span className="text-xs sm:text-sm font-bold text-[#0f3a98] whitespace-nowrap">
+          <span className="text-[15px] sm:text-base font-extrabold text-[#0f3a98] whitespace-nowrap tracking-tight">
             {formatUGX(rent)}
           </span>
-          <span className="text-[10px] sm:text-xs text-slate-500 font-normal whitespace-nowrap">
+          <span className="text-xs sm:text-[13px] text-slate-500 font-medium whitespace-nowrap">
             / Per Semester
           </span>
         </div>
