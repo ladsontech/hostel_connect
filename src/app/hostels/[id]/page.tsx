@@ -345,22 +345,15 @@ export default function HostelDetailPage() {
         {/* ── Main content card ─────────────────────────────────────────────── */}
         <div className="max-w-2xl mx-auto px-4 pt-5 space-y-4">
 
-          {/* Title + location pill + rating */}
+          {/* Title + rating */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-            {/* Campus + area pill */}
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0f3a98] bg-[#e8effc] px-2.5 py-1 rounded-full">
-                <FaIcon icon="fa-solid fa-location-dot" className="text-[10px]" />
-                {hostel.campus} • {hostel.area}
-              </span>
-              {hostel.ratingAvg > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-700">
-                  <FaIcon icon="fa-solid fa-star" className="text-[#ffbe00] text-[10px]" />
-                  {hostel.ratingAvg.toFixed(1)}
-                  <span className="text-slate-400">({reviews.length})</span>
-                </span>
-              )}
-            </div>
+            {hostel.ratingAvg > 0 && (
+              <div className="flex items-center gap-1 text-xs font-medium text-slate-700">
+                <FaIcon icon="fa-solid fa-star" className="text-[#ffbe00] text-[10px]" />
+                <span>{hostel.ratingAvg.toFixed(1)}</span>
+                <span className="text-slate-400">({reviews.length})</span>
+              </div>
+            )}
 
             {/* Hostel name / anonymous title */}
             <h1 className="text-xl font-semibold text-slate-900 leading-snug">
