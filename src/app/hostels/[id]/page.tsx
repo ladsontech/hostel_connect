@@ -472,15 +472,15 @@ export default function HostelDetailPage() {
                 return (
                   <div
                     key={item.id}
-                    className={`p-3 rounded-xl border flex items-center gap-2 ${
+                    className={`p-3 rounded-xl flex items-center gap-2 ${
                       present
-                        ? 'border-blue-200 bg-[#e8effc] text-[#0f3a98] font-medium'
-                        : 'border-slate-100 bg-slate-50 text-slate-400 opacity-50'
+                        ? 'bg-[#0f3a98] text-white font-medium'
+                        : 'border border-slate-100 bg-slate-50 text-slate-400 opacity-50'
                     }`}
                   >
                     <FaIcon
                       icon={present ? item.icon : 'fa-solid fa-xmark'}
-                      className={`text-xs ${present ? 'text-[#0f3a98]' : 'text-slate-300'}`}
+                      className={`text-xs ${present ? 'text-white' : 'text-slate-300'}`}
                     />
                     <span>{item.label}</span>
                   </div>
