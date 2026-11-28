@@ -492,14 +492,14 @@ export default function HostelDetailPage() {
           {/* ── Location privacy notice ───────────────────────────────────────── */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
             <h2 className="text-base font-semibold text-slate-900">Address & Directions</h2>
-            <div className="p-4 rounded-xl bg-[#f7f8fc] border border-slate-200 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#e8effc] flex items-center justify-center shrink-0">
+            <div className="p-4 rounded-xl bg-[#0f3a98] flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-white border-2 border-white flex items-center justify-center shrink-0">
                 <FaIcon icon="fa-solid fa-lock" className="text-sm text-[#0f3a98]" />
               </div>
               <div>
-                <h3 className="font-semibold text-xs text-slate-800">Privacy Protection Active</h3>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Approximate location: <strong>{hostel.distanceCampusApprox}</strong>.{' '}
+                <h3 className="font-semibold text-xs text-white">Privacy Protection Active</h3>
+                <p className="text-xs text-blue-100 mt-1 leading-relaxed">
+                  Approximate location: <strong className="text-white">{hostel.distanceCampusApprox}</strong>.{' '}
                   {isUnlocked
                     ? `Landmark: ${hostel.landmark}`
                     : hasCustodian
@@ -509,7 +509,7 @@ export default function HostelDetailPage() {
                 {!isUnlocked && (
                   <button
                     onClick={handleOpenContact}
-                    className="mt-2.5 text-xs font-semibold text-[#0f3a98] hover:underline inline-flex items-center gap-1.5"
+                    className="mt-2.5 text-xs font-semibold text-white hover:text-blue-100 underline inline-flex items-center gap-1.5"
                   >
                     Reveal contact details
                     <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px]" />
