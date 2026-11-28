@@ -313,10 +313,20 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Mobile swipe hint */}
-              <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
-                <span>Swipe</span>
-                <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+              {/* Action Buttons: Mobile swipe hint + View All blue button */}
+              <div className="flex items-center justify-center sm:justify-end gap-2 shrink-0">
+                <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-[#0f3a98] font-medium bg-[#e8effc] px-3 py-1.5 rounded-full shrink-0 border border-blue-200 whitespace-nowrap">
+                  <span>Swipe</span>
+                  <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px]" />
+                </div>
+
+                <Link
+                  href="/hostels?category=featured"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs text-white font-medium bg-[#0f3a98] hover:bg-[#0a2666] px-4 py-1.5 rounded-full shrink-0 border border-[#0a2666] shadow-xs transition active:scale-95 whitespace-nowrap"
+                >
+                  <span>View All</span>
+                  <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+                </Link>
               </div>
             </div>
 
@@ -366,14 +376,22 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-center sm:justify-end gap-2">
+              <div className="flex items-center justify-center sm:justify-end gap-2 shrink-0 flex-wrap">
                 {/* Mobile swipe hint */}
                 {campusBrokerRoomCards.length > 0 && (
-                  <div className="sm:hidden flex items-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
+                  <div className="sm:hidden flex items-center gap-1.5 text-[11px] text-[#0f3a98] font-medium bg-[#e8effc] px-3 py-1.5 rounded-full shrink-0 border border-blue-200 whitespace-nowrap">
                     <span>Swipe</span>
-                    <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+                    <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px]" />
                   </div>
                 )}
+
+                <Link
+                  href={filters.campus ? `/hostels?category=just-for-you&campus=${encodeURIComponent(filters.campus)}` : '/hostels?category=just-for-you'}
+                  className="inline-flex items-center justify-center gap-1.5 text-xs text-white font-medium bg-[#0f3a98] hover:bg-[#0a2666] px-4 py-1.5 rounded-full shrink-0 border border-[#0a2666] shadow-xs transition active:scale-95 whitespace-nowrap"
+                >
+                  <span>View All</span>
+                  <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+                </Link>
 
                 {compareList.length > 0 && (
                   <button
@@ -451,10 +469,20 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Mobile swipe hint */}
-              <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-white font-medium bg-[#0f3a98] px-3 py-1 rounded-full shrink-0 border border-[#0a2666] shadow-xs whitespace-nowrap">
-                <span>Swipe</span>
-                <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+              {/* Action Buttons: Mobile swipe hint + View All blue button */}
+              <div className="flex items-center justify-center sm:justify-end gap-2 shrink-0">
+                <div className="sm:hidden flex items-center justify-center gap-1.5 text-[11px] text-[#0f3a98] font-medium bg-[#e8effc] px-3 py-1.5 rounded-full shrink-0 border border-blue-200 whitespace-nowrap">
+                  <span>Swipe</span>
+                  <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px]" />
+                </div>
+
+                <Link
+                  href="/hostels?category=custodians"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs text-white font-medium bg-[#0f3a98] hover:bg-[#0a2666] px-4 py-1.5 rounded-full shrink-0 border border-[#0a2666] shadow-xs transition active:scale-95 whitespace-nowrap"
+                >
+                  <span>View All</span>
+                  <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px] text-[#ffbe00]" />
+                </Link>
               </div>
             </div>
 

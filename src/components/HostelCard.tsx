@@ -10,6 +10,7 @@ interface HostelCardProps {
   hostel: Hostel;
   room?: RoomType;
   roomIndex?: number;
+  fullWidth?: boolean;
   isShortlisted?: boolean;
   onToggleShortlist?: (hostel: Hostel) => void;
   isComparing?: boolean;
@@ -21,6 +22,7 @@ export default function HostelCard({
   hostel,
   room,
   roomIndex = 0,
+  fullWidth = false,
   isShortlisted = false,
   onToggleShortlist,
 }: HostelCardProps) {
@@ -33,7 +35,9 @@ export default function HostelCard({
   return (
     <Link
       href={detailHref}
-      className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0f3a98] transition-all flex flex-col font-sans w-[250px] sm:w-[270px] h-[290px] shrink-0 snap-start select-none"
+      className={`group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0f3a98] transition-all flex flex-col font-sans h-[290px] snap-start select-none ${
+        fullWidth ? 'w-full' : 'w-[250px] sm:w-[270px] shrink-0'
+      }`}
     >
       {/* Image Container: 180px height gives extra vertical breathing room for bigger text in 290px card */}
       <div className="relative w-full h-[180px] bg-slate-100 overflow-hidden shrink-0">
