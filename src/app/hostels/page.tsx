@@ -142,11 +142,11 @@ function CategoryHostelsContent() {
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h1 className="text-[21px] sm:text-2xl font-semibold text-[#0f3a98] tracking-tight leading-tight">
+            <div className="text-center md:text-left flex flex-col items-center md:items-start">
+              <h1 className="text-[24px] sm:text-[28px] font-semibold text-[#0f3a98] tracking-tight leading-tight">
                 {campusParam ? `${meta.title} • ${campusParam}` : meta.title}
               </h1>
-              <p className="text-sm text-slate-500 font-normal mt-1 max-w-2xl">
+              <p className="text-[14px] sm:text-[15px] text-slate-500 font-normal mt-1.5 max-w-2xl leading-snug">
                 {meta.subtitle} ({roomCards.length} room{roomCards.length !== 1 ? 's' : ''})
               </p>
             </div>
