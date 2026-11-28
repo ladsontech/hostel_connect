@@ -409,13 +409,17 @@ export default function HostelDetailPage() {
             <div className={`grid grid-cols-1 ${hostel.rooms.length > 1 ? 'sm:grid-cols-2' : ''} gap-3`}>
               {hostel.rooms.map(room => {
                 const isHighlighted = highlightedRoomId === room.id;
+                const isFull = room.roomsAvailable === 0;
                 return (
                   <div
                     key={room.id}
-                    className={`p-4 rounded-xl border flex flex-col justify-between transition ${
+                    onClick={() => !isFull && setHighlightedRoomId(room.id)}
+                    className={`p-4 rounded-xl border flex flex-col justify-between transition cursor-pointer ${
                       isHighlighted
                         ? 'border-[#0f3a98] ring-2 ring-[#0f3a98]/15 bg-[#edf2fc]/60'
-                        : 'border-slate-200 bg-slate-50/60'
+                        : isFull
+                        ? 'border-slate-100 bg-slate-50/60 opacity-60 cursor-not-allowed'
+                        : 'border-slate-200 bg-slate-50/60 hover:border-[#0f3a98]/40 hover:bg-[#f3f7fe]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -440,9 +444,19 @@ export default function HostelDetailPage() {
                     <div className="text-xs text-slate-500 mt-0.5 capitalize">
                       {room.type.replace(/_/g, ' ')}
                     </div>
-                    <div className="mt-3 pt-3 border-t border-slate-200 flex items-baseline justify-between">
+                    <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between">
                       <span className="text-xs text-slate-400 font-medium">Per Semester</span>
-                      <span className="font-semibold text-[#0f3a98] text-base">{formatUGX(room.rentUgx)}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-[#0f3a98] text-base">{formatUGX(room.rentUgx)}</span>
+                        {isHighlighted && hostel.rooms.length > 1 && (
+                          <button
+                            onClick={e => { e.stopPropagation(); setHighlightedRoomId(null); }}
+                            className="text-[10px] font-semibold text-slate-400 hover:text-rose-500 underline shrink-0"
+                          >
+                            Change
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );
