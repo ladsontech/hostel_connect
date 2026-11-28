@@ -7,7 +7,7 @@ import ContactModal from '@/components/ContactModal';
 import AuthModal from '@/components/AuthModal';
 import Footer from '@/components/Footer';
 import { Hostel, Offer, Review } from '@/types';
-import { formatUGX, formatDateEAT, getRoomOfferingSummary } from '@/lib/utils';
+import { formatUGX, formatDateEAT } from '@/lib/utils';
 import { useAuth } from '@/lib/auth-context';
 import FaIcon from '@/components/FaIcon';
 import BoundedSelect from '@/components/BoundedSelect';
@@ -401,14 +401,9 @@ export default function HostelDetailPage() {
 
           {/* ── Room Types & Pricing ─────────────────────────────────────────── */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">Room Types & Semester Rates</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Official rents set by hostel management</p>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#e8effc] text-[#0f3a98] text-[11px] font-semibold border border-blue-100">
-                {getRoomOfferingSummary(hostel.rooms).label}
-              </span>
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">Room Types & Semester Rates</h2>
+              <p className="text-xs text-slate-500 mt-0.5">Official rents set by hostel management</p>
             </div>
 
             <div className={`grid grid-cols-1 ${hostel.rooms.length > 1 ? 'sm:grid-cols-2' : ''} gap-3`}>
