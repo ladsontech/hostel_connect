@@ -21,6 +21,7 @@ export default function HostelDetailPage() {
   const [hostel, setHostel] = useState<Hostel | null>(null);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [moreProperties, setMoreProperties] = useState<Hostel[]>([]);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [loading, setLoading] = useState(true);
 
@@ -61,9 +62,26 @@ export default function HostelDetailPage() {
       const res = await fetch(`/api/v1/hostels/${hostelId}`);
       const data = await res.json();
       if (data.success) {
-        setHostel(data.hostel);
+        const h: Hostel = data.hostel;
+        setHostel(h);
         setOffers(data.offers);
         setReviews(data.reviews);
+
+        // Load more properties from same scout/custodian
+        try {
+          const allRes = await fetch('/api/v1/hostels');
+          const allData = await allRes.json();
+          if (allData.success && Array.isArray(allData.hostels)) {
+            const others = (allData.hostels as Hostel[]).filter(x =>
+              x.id !== h.id && (
+                (h.scoutUserId && x.scoutUserId === h.scoutUserId) ||
+                (h.verifiedOwnerId && x.verifiedOwnerId === h.verifiedOwnerId) ||
+                x.area === h.area
+              )
+            ).slice(0, 6);
+            setMoreProperties(others);
+          }
+        } catch {}
       }
     } catch (e) {
       console.error(e);
@@ -604,43 +622,145 @@ export default function HostelDetailPage() {
           </div>
 
         </div>{/* /max-w-2xl */}
-      </main>
 
-      {/* ── Sticky Bottom CTA Bar ─────────────────────────────────────────────── */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
-        <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
-          {/* Price display with zero wrapping */}
-          <div className="flex flex-col shrink-0">
-            <span className="text-[11px] text-slate-500 font-medium leading-none mb-1">
-              Starting from
-            </span>
-            <div className="flex items-baseline gap-1 whitespace-nowrap">
-              <span className="text-[18px] sm:text-[20px] font-bold text-[#0f3a98] leading-none">
-                {formatUGX(lowestRent)}
-              </span>
-              <span className="text-[12px] text-slate-400 font-normal">
-                / Sem
-              </span>
+        {/* ── Broker / Custodian Card ───────────────────────────────────────────── */}
+        {offers.length > 0 && (
+          <div className="max-w-2xl mx-auto px-4 pb-2">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+              <h2 className="text-base font-semibold text-slate-900">
+                {hasCustodian ? 'Meet Your Custodian' : 'Meet Your Broker'}
+              </h2>
+
+              {offers.slice(0, 1).map(offer => (
+                <div key={offer.id} className="flex items-start gap-4">
+                  {/* Avatar */}
+                  <div className="w-14 h-14 rounded-full bg-[#e8effc] border-2 border-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+                    {offer.avatarUrl ? (
+                      <img src={offer.avatarUrl} alt={offer.userName} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-lg font-bold text-[#0f3a98]">
+                        {offer.userName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Details */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-semibold text-slate-900 text-sm">{offer.userName}</h3>
+                      {offer.isVerified && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8effc] text-[#0f3a98] border border-blue-100">
+                          <FaIcon icon="fa-solid fa-shield-halved" className="text-[9px]" />
+                          Verified
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5 capitalize font-medium">{offer.userRole}</p>
+
+                    <div className="flex items-center gap-4 mt-3">
+                      <div className="flex flex-col items-center">
+                        <div className="flex items-center gap-1">
+                          <FaIcon icon="fa-solid fa-star" className="text-[#ffbe00] text-xs" />
+                          <span className="text-sm font-semibold text-slate-900">
+                            {hostel.ratingAvg > 0 ? hostel.ratingAvg.toFixed(1) : '—'}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-slate-400 font-normal">{reviews.length} reviews</span>
+                      </div>
+                      <div className="w-px h-8 bg-slate-200" />
+                      <div className="flex flex-col items-center">
+                        <div className="flex items-center gap-1">
+                          <FaIcon icon="fa-regular fa-clock" className="text-slate-400 text-xs" />
+                          <span className="text-sm font-semibold text-slate-900">~2 hrs</span>
+                        </div>
+                        <span className="text-[10px] text-slate-400 font-normal">Response time</span>
+                      </div>
+                      <div className="w-px h-8 bg-slate-200" />
+                      <div className="flex flex-col items-center">
+                        <div className="flex items-center gap-1">
+                          <FaIcon icon="fa-solid fa-building" className="text-[#0f3a98] text-xs" />
+                          <span className="text-sm font-semibold text-slate-900">{moreProperties.length + 1}</span>
+                        </div>
+                        <span className="text-[10px] text-slate-400 font-normal">Properties</span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={handleOpenContact}
+                      className="mt-3 text-xs font-semibold text-[#0f3a98] hover:underline inline-flex items-center gap-1.5"
+                    >
+                      View More Details
+                      <FaIcon icon="fa-solid fa-arrow-right" className="text-[10px]" />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
+        )}
 
-          {/* Primary Action Button */}
-          <button
-            onClick={handleOpenContact}
-            className="h-9 px-4 sm:px-5 rounded-lg bg-[#0f3a98] hover:bg-[#0a2666] text-white text-xs sm:text-[13px] font-medium shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap shrink-0"
-          >
-            <FaIcon
-              icon={hasCustodian ? (isUnlocked ? 'fa-solid fa-phone' : 'fa-solid fa-calendar-check') : 'fa-solid fa-person-walking'}
-              className="text-[11px] text-[#ffbe00]"
-            />
-            <span>
-              {hasCustodian
-                ? (isUnlocked ? 'View Contact' : 'Book Now')
-                : 'Inspect with Broker'}
-            </span>
-          </button>
-        </div>
-      </div>
+        {/* ── More Properties from Same Area / Scout ────────────────────────────── */}
+        {moreProperties.length > 0 && (
+          <div className="max-w-2xl mx-auto px-4 pb-6">
+            <div className="space-y-3">
+              <h2 className="text-[15px] sm:text-base font-semibold text-slate-900">
+                More Properties in {hostel.area}
+              </h2>
+
+              <div className="flex gap-3 overflow-x-auto pb-2 scroll-smooth snap-x snap-mandatory">
+                {moreProperties.map(prop => {
+                  const lowestPropRent = prop.rooms.length > 0 ? Math.min(...prop.rooms.map(r => r.rentUgx)) : 0;
+                  const cover = prop.photos.find(p => p.isCover)?.url || prop.photos[0]?.url;
+                  return (
+                    <a
+                      key={prop.id}
+                      href={`/hostels/${prop.id}`}
+                      className="shrink-0 snap-start w-[160px] sm:w-[180px] bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0f3a98] transition-all"
+                    >
+                      <div className="w-full h-[100px] bg-slate-100 overflow-hidden">
+                        {cover ? (
+                          <img src={cover} alt={prop.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <FaIcon icon="fa-solid fa-building" className="text-slate-300 text-2xl" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-2.5 space-y-0.5">
+                        <p className="text-xs font-semibold text-slate-800 line-clamp-2 leading-snug">{prop.name}</p>
+                        <p className="text-[10px] text-slate-400 font-normal">{prop.area}</p>
+                        {lowestPropRent > 0 && (
+                          <p className="text-xs font-bold text-[#0f3a98] whitespace-nowrap">
+                            {formatUGX(lowestPropRent)}
+                            <span className="text-[10px] font-normal text-slate-400"> /Sem</span>
+                          </p>
+                        )}
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+      </main>
+
+      {/* ── Floating Book Action Button (Bottom-Right) ────────────────────────── */}
+      <button
+        onClick={handleOpenContact}
+        className="fixed bottom-5 right-5 z-40 h-12 px-5 rounded-2xl bg-[#0f3a98] hover:bg-[#0a2666] text-white text-sm font-semibold shadow-lg shadow-[#0f3a98]/30 flex items-center justify-center gap-2 transition-all hover:scale-[1.03] active:scale-95 whitespace-nowrap"
+      >
+        <FaIcon
+          icon={hasCustodian ? (isUnlocked ? 'fa-solid fa-phone' : 'fa-regular fa-calendar-check') : 'fa-solid fa-person-walking'}
+          className="text-sm text-[#ffbe00]"
+        />
+        <span>
+          {hasCustodian
+            ? (isUnlocked ? 'View Contact' : 'Book')
+            : 'Book'}
+        </span>
+      </button>
 
       {/* ── Modals ────────────────────────────────────────────────────────────── */}
       <ContactModal
