@@ -302,9 +302,6 @@ export default function HomePage() {
             {/* Modern Section Header */}
             <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-2.5 sm:gap-3">
               <div className="min-w-0 flex flex-col items-center sm:items-start">
-                <div className="hidden sm:flex items-center justify-start mb-0.5">
-                  <span className="text-xs text-slate-500 font-normal">Direct Custodian Verified</span>
-                </div>
                 <h2 className="text-[19px] sm:text-[21px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
                   Featured Hostels & Rooms
                 </h2>
@@ -458,9 +455,6 @@ export default function HomePage() {
           <div id="custodian-hostels" className="pt-2">
             <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-2.5 sm:gap-3 mb-4">
               <div className="min-w-0 flex flex-col items-center sm:items-start">
-                <div className="hidden sm:flex items-center justify-start gap-2 mb-1">
-                  <span className="text-xs text-slate-500 font-normal">Self-Approach • Zero Brokers</span>
-                </div>
                 <h2 className="text-[19px] sm:text-[21px] font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left leading-tight">
                   Hostels Added by Custodians
                 </h2>

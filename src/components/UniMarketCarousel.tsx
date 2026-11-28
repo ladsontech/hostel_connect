@@ -177,10 +177,6 @@ export default function UniMarketCarousel() {
       {/* Modern Section Header */}
       <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-3">
         <div className="min-w-0 flex flex-col items-center sm:items-start">
-          <div className="hidden sm:flex items-center justify-start mb-0.5">
-            <span className="text-xs text-slate-500 font-normal">Student Services & Businesses</span>
-          </div>
-
           <h2 className="text-xl sm:text-2xl font-semibold text-[#0f3a98] tracking-tight text-center sm:text-left">
             Uni Market
           </h2>

@@ -143,9 +143,6 @@ function CategoryHostelsContent() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="inline-block text-[11px] font-semibold text-[#0f3a98] bg-[#e8effc] px-2.5 py-0.5 rounded-full border border-blue-200/70 mb-1.5">
-                {meta.badge}
-              </span>
               <h1 className="text-[21px] sm:text-2xl font-semibold text-[#0f3a98] tracking-tight leading-tight">
                 {campusParam ? `${meta.title} • ${campusParam}` : meta.title}
               </h1>
@@ -255,3 +252,4 @@ export default function CategoryHostelsPage() {
     </Suspense>
   );
 }
+
